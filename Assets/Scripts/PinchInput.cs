@@ -11,6 +11,8 @@ namespace TableOrchestra
         [SerializeField] private Transform fingertip;
         [SerializeField] private UnityEvent<Vector3> pinched = new UnityEvent<Vector3>();
 
+        public UnityEvent<Vector3> Pinched => pinched;
+
         private readonly List<XRHandSubsystem> _subsystems = new List<XRHandSubsystem>();
         private bool _wasPinching;
 

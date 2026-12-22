@@ -8,12 +8,21 @@ namespace TableOrchestra
     public sealed class SeedRing : MonoBehaviour
     {
         [SerializeField] private AudioSource seedPrefab;
+        [SerializeField] private RingVisual visual;
         [SerializeField] private float radius = 0.4f;
         [SerializeField] private float barSeconds = 2.4f;
         private const int Steps = 8;
 
         private readonly List<(AudioSource Source, int Step)> _seeds = new List<(AudioSource, int)>();
         private int _last = -1;
+        private bool _playing;
+
+        public void Begin(Vector3 centre, float tableRadius)
+        {
+            transform.SetPositionAndRotation(centre, Quaternion.identity);
+            radius = tableRadius;
+            _playing = true;
+        }
 
         public void Plant(Vector3 world)
         {
@@ -25,7 +34,10 @@ namespace TableOrchestra
 
         private void Update()
         {
-            int step = (int)(Time.time / barSeconds * Steps) % Steps;
+            if (!_playing) return;
+            float bar = Time.time / barSeconds % 1f;
+            if (visual != null) visual.Draw(bar * radius);
+            int step = (int)(bar * Steps) % Steps;
             if (step == _last) return;
             _last = step;
             foreach (var seed in _seeds)
