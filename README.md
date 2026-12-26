@@ -11,7 +11,19 @@ the table and each seed sings when the ring touches it. Distance sets the beat, 
 - A drawn ring that sweeps the table in time with the sequencer
 - Console tests for the core logic (`dotnet run --project tests`)
 
-## Not built yet
-Scene setup, art, and an emulator or headset run.
+- Startup script that builds the scene at run time, with a synthesized pluck sound and an on-screen hint
+- Head tracking for the camera, and a controller-trigger fallback for planting seeds
+- One-step Android build script (`BuildApk.Build`)
+
+## Status
+The APK builds with Unity 6000.6 and starts in VR on the PICO emulator (6.2.1), up to the
+hand-tracking permission prompt. Placing the table and planting seeds have not been tried yet, on the
+emulator or a headset. There is no custom art.
+
+## Build
+```
+Unity -batchmode -quit -projectPath . -executeMethod BuildApk.Build
+```
+The APK is written to `Build/TableOrchestra.apk`.
 
 Track: Unity. Licence: MIT.
