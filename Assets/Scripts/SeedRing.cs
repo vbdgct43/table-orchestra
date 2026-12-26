@@ -17,6 +17,12 @@ namespace TableOrchestra
         private int _last = -1;
         private bool _playing;
 
+        public void Configure(AudioSource prefab, RingVisual ringVisual)
+        {
+            seedPrefab = prefab;
+            visual = ringVisual;
+        }
+
         public void Begin(Vector3 centre, float tableRadius)
         {
             transform.SetPositionAndRotation(centre, Quaternion.identity);
@@ -28,6 +34,7 @@ namespace TableOrchestra
         {
             var local = transform.InverseTransformPoint(world);
             var seed = Instantiate(seedPrefab, world, Quaternion.identity, transform);
+            seed.gameObject.SetActive(true);
             seed.pitch = Sequencer.Pitch(local.x, local.z);
             _seeds.Add((seed, Sequencer.Step(local.x, local.z, radius, Steps)));
         }

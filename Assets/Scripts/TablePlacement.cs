@@ -11,12 +11,28 @@ namespace TableOrchestra
         [SerializeField] private SeedRing ring;
         [SerializeField] private Camera headCamera;
 
+        [SerializeField] private TextMesh hint;
+
         private readonly TableArea _area = new TableArea();
+
+        public void Configure(PinchInput pinchInput, SeedRing seedRing, Camera camera, TextMesh label)
+        {
+            input = pinchInput;
+            ring = seedRing;
+            headCamera = camera;
+            hint = label;
+        }
+
+        private void Say(string text)
+        {
+            if (hint != null) hint.text = text;
+        }
 
         private void OnEnable()
         {
             input.Pinched.AddListener(OnPinch);
             ShowRoom(true);
+            Say("Pinch or pull the trigger\nat the centre of your table");
         }
 
         private void OnDisable() => input.Pinched.RemoveListener(OnPinch);
@@ -42,11 +58,13 @@ namespace TableOrchestra
             else if (!_area.HasCentre)
             {
                 _area.SetCentre(world.x, world.y, world.z);
+                Say("Now pinch at the edge");
             }
             else
             {
                 _area.SetEdge(world.x, world.z);
                 ring.Begin(new Vector3(_area.X, _area.Y, _area.Z), _area.Radius);
+                Say("Pinch inside the ring to plant a seed");
             }
         }
     }
